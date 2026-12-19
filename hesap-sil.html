@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koptum hesabını sil</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; background: #e9e7e3; color: #1c1c1b; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  p, li { margin: 8px 0; }
+  .meta { color: #605d58; margin-bottom: 24px; }
+  .yer { background: #f3d9a4; padding: 0 4px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #c8c4bd; }
+  th { color: #605d58; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1b1a19; color: #ecEae6; }
+    .meta, th { color: #a9a59f; }
+    th, td { border-color: #3a3835; }
+    .yer { background: #5a4a22; }
+  }
+</style><style>
+  label { display:block; margin:14px 0 4px; font-weight:600; }
+  input { font:inherit; padding:10px 12px; width:100%%; box-sizing:border-box; border:1px solid #8a867f; border-radius:8px; background:transparent; color:inherit; }
+  button { font:inherit; padding:11px 18px; margin-top:16px; border:0; border-radius:8px; background:#1c1c1b; color:#e9e7e3; cursor:pointer; }
+  button.tehlike { background:#a6261d; color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  #mesaj { margin-top:16px; font-weight:600; }
+  @media (prefers-color-scheme: dark) { button { background:#ecEae6; color:#1b1a19; } }
+</style>
+</head>
+<body>
+<h1>Koptum hesabını sil</h1>
+<p class="meta"><a href="index.html">Gizlilik politikası</a></p>
+<p>Bu sayfa, Koptum hesabını ve sunucudaki bilgilerini (e-posta, kutu kaydı, aile listesi) <strong>kalıcı</strong> siler. Bu geri alınamaz. Telefondaki ayarların silinmez; onları uygulamayı silerek kaldırırsın.</p>
+<p>Uygulamadan da silebilirsin: <em>Ayarlar &gt; Hesap &gt; Hesabı sil</em>.</p>
+<form id="f">
+  <label for="e">E-posta</label><input id="e" type="email" autocomplete="username" required>
+  <label for="p">Şifre</label><input id="p" type="password" autocomplete="current-password" required>
+  <button class="tehlike" id="b" type="submit">Hesabımı kalıcı olarak sil</button>
+</form>
+<p id="mesaj" role="status"></p>
+<p>Google ile giriş yaptıysan şifren yoktur: uygulamadan sil ya da hesabındaki e-postadan <a href="mailto:hello@koptum.store?subject=Hesap%20silme">hello@koptum.store</a> adresine yaz; 7 gün içinde sileriz.</p>
+<script>
+const URL_='https://qpkmskchsvvnqlnzmkxy.supabase.co', KEY='sb_publishable_pR5MRt7miqc9f6DbGw6Lrg_k8SOcp_y';
+const m=document.getElementById('mesaj'), b=document.getElementById('b');
+document.getElementById('f').addEventListener('submit', async ev=>{
+  ev.preventDefault(); b.disabled=true; m.textContent='Bekle…';
+  try{
+    const h={'apikey':KEY,'Content-Type':'application/json'};
+    const r=await fetch(URL_+'/auth/v1/token?grant_type=password',{method:'POST',headers:h,
+      body:JSON.stringify({email:document.getElementById('e').value.trim(),password:document.getElementById('p').value})});
+    if(!r.ok){ m.textContent='E-posta ya da şifre yanlış.'; b.disabled=false; return; }
+    const t=(await r.json()).access_token;
+    const d=await fetch(URL_+'/rest/v1/rpc/delete_my_account',{method:'POST',headers:{...h,'Authorization':'Bearer '+t},body:'{}'});
+    if(!d.ok){ m.textContent='Silinemedi. Biraz sonra tekrar dene ya da hello@koptum.store adresine yaz.'; b.disabled=false; return; }
+    document.getElementById('f').style.display='none';
+    m.textContent='Hesabın silindi.';
+  }catch(e){ m.textContent='Bağlantı kurulamadı. Tekrar dene.'; b.disabled=false; }
+});
+</script>
+</body>
+</html>

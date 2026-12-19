@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koptum</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; background: #e9e7e3; color: #1c1c1b; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  p, li { margin: 8px 0; }
+  .meta { color: #605d58; margin-bottom: 24px; }
+  .yer { background: #f3d9a4; padding: 0 4px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #c8c4bd; }
+  th { color: #605d58; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1b1a19; color: #ecEae6; }
+    .meta, th { color: #a9a59f; }
+    th, td { border-color: #3a3835; }
+    .yer { background: #5a4a22; }
+  }
+</style><style>
+  label { display:block; margin:14px 0 4px; font-weight:600; }
+  input { font:inherit; padding:10px 12px; width:100%%; box-sizing:border-box; border:1px solid #8a867f; border-radius:8px; background:transparent; color:inherit; }
+  button { font:inherit; padding:11px 18px; margin-top:16px; border:0; border-radius:8px; background:#1c1c1b; color:#e9e7e3; cursor:pointer; }
+  button.tehlike { background:#a6261d; color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  #mesaj { margin-top:16px; font-weight:600; }
+  @media (prefers-color-scheme: dark) { button { background:#ecEae6; color:#1b1a19; } }
+</style>
+</head>
+<body>
+<h1>Koptum</h1>
+<div id="onay"><p>E-postan onaylandı. Koptum uygulamasına dönüp giriş yapabilirsin.</p></div>
+<form id="f" style="display:none">
+  <p>Yeni şifreni yaz (en az 8 karakter).</p>
+  <label for="p">Yeni şifre</label><input id="p" type="password" autocomplete="new-password" minlength="8" required>
+  <button id="b" type="submit">Şifreyi kaydet</button>
+</form>
+<p id="mesaj" role="status"></p>
+<script>
+const URL_='https://qpkmskchsvvnqlnzmkxy.supabase.co', KEY='sb_publishable_pR5MRt7miqc9f6DbGw6Lrg_k8SOcp_y';
+const hash=new URLSearchParams(location.hash.slice(1));
+const token=hash.get('access_token'), type=hash.get('type');
+const m=document.getElementById('mesaj');
+if(hash.get('error_description')){ document.getElementById('onay').style.display='none'; m.textContent='Bağlantı geçersiz ya da süresi dolmuş. Uygulamadan yenisini iste.'; }
+else if(type==='recovery' && token){
+  document.getElementById('onay').style.display='none';
+  const f=document.getElementById('f'); f.style.display='block';
+  f.addEventListener('submit', async ev=>{
+    ev.preventDefault(); m.textContent='Bekle…';
+    try{
+      const r=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},
+        body:JSON.stringify({password:document.getElementById('p').value})});
+      if(r.ok){ f.style.display='none'; m.textContent='Şifren değişti. Uygulamaya dönüp giriş yapabilirsin.'; }
+      else m.textContent='Şifre kaydedilemedi (en az 8 karakter olmalı) ya da bağlantının süresi doldu.';
+    }catch(e){ m.textContent='Bağlantı kurulamadı. Tekrar dene.'; }
+  });
+}
+history.replaceState(null,'',location.pathname);
+</script>
+</body>
+</html>

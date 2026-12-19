@@ -25,7 +25,7 @@
 </head>
 <body>
 <h1>Koptum Gizlilik Politikası</h1>
-<p class="meta">Son güncelleme: 18 Aralık 2026 · Uygulama sürümü 0.6 ve sonrası</p>
+<p class="meta">Son güncelleme: 19 Aralık 2026 · Uygulama sürümü 0.8 ve sonrası</p>
 
 <h2>Biz kimiz</h2>
 <p>Koptum, ZANILE LTD (İngiltere, şirket no 17436037) ("biz") tarafından geliştirilir. Adres: Suite 11175, 5 Brayford Square, London E1 0SG, United Kingdom. İletişim: <a href="mailto:hello@koptum.store">hello@koptum.store</a>.</p>
@@ -35,9 +35,9 @@
 
 <h2>Kısaca</h2>
 <ul>
-  <li>Kişisel veriyi telefonundan dışarı <strong>göndermeyiz</strong>. Uygulamanın internet izni yoktur.</li>
-  <li>Hesap, giriş, reklam, analiz ya da izleme aracı yoktur.</li>
-  <li>Hiçbir veri satılmaz ya da paylaşılmaz.</li>
+  <li>Hesap <strong>isteğe bağlıdır</strong>. Hesap açmazsan kişisel veri telefonundan dışarı çıkmaz; uygulamanın tamamı hesapsız çalışır.</li>
+  <li>Hesap açarsan yalnız aşağıda yazılan az sayıda bilgi sunucumuzda saklanır. İnternet izni yalnız bunun içindir.</li>
+  <li>Reklam, analiz ya da izleme aracı yoktur. Hiçbir veri satılmaz ya da reklam için paylaşılmaz.</li>
 </ul>
 
 <h2>Telefonunda saklanan bilgiler</h2>
@@ -52,8 +52,19 @@
   <tr><td>Kurulum cevapların (yalnız açık rıza verirsen): neye odaklanmak istediğin, uygulamayı ne için kullandığın</td><td>Sana uygun hazır modları önermek</td><td>Telefonda, sen silene kadar</td></tr>
 </table>
 
+<h2>Hesap (isteğe bağlı)</h2>
+<p>Hesap açmak istersen e-posta ve şifreyle ya da Google hesabınla giriş yapabilirsin. Hesabın; kutunu hesabına bağlamak, telefon değiştirince kutunu kaybetmemek ve kutunu ailenle paylaşmak içindir. Hesabı olmayan kullanıcı uygulamanın hiçbir özelliğinden yoksun kalmaz.</p>
+<table>
+  <tr><th>Sunucuda saklanan bilgi</th><th>Neden</th><th>Saklama</th></tr>
+  <tr><td>E-posta adresin ve giriş yöntemin (e-posta ya da Google). Şifren yalnız geri çevrilemez özet olarak tutulur. Google ile girişte Google'ın paylaştığı ad ve profil resmi adresi de hesap kaydına düşebilir; biz kullanmayız.</td><td>Giriş yapabilmen</td><td>Hesabını silene kadar</td></tr>
+  <tr><td>Kutunun kimlik numarası (etiketin UID'si) ve hangi hesaba bağlı olduğu</td><td>Kutunun sahibini bilmek, kutunu başka telefonda ve ailende çalıştırmak</td><td>Hesabını silene kadar</td></tr>
+  <tr><td>Aile paketini kullandıysan: aile kodu ve eklediğin üyelerin e-posta adresleri</td><td>Üyelerin senin kutuna erişebilmesi</td><td>Üyeyi çıkarana ya da hesabını silene kadar</td></tr>
+</table>
+<p>Bilgiler HTTPS ile şifreli iletilir ve Supabase altyapısında (Frankfurt, Avrupa Birliği) saklanır. Aile üyesi olarak eklendiysen e-posta adresin, seni ekleyen kişi tarafından hesabının listesinde görünür. Konum, uygulama ya da site listelerin, odak sürelerin ve diğer telefon içi veriler hesaba <strong>yüklenmez</strong>.</p>
+<p><strong>Hesabını silmek:</strong> uygulamada <em>Ayarlar &gt; Hesap &gt; Hesabı sil</em> ya da <a href="hesap-sil.html">hesap silme sayfası</a> ile. Silince hesabın, kutu kaydın ve aile listen sunucudan kalıcı silinir.</p>
+
 <h2>Kurulum soruları ve açık rızan</h2>
-<p>İlk açılışta iki kısa soru sorarız: neye odaklanmak istediğin ve Koptum'u ne için kullanacağın. Amaç yalnızca sana uygun modları önermektir. Cevapların ancak "Cevaplarımın bu telefonda saklanmasına açık rıza veriyorum" kutusunu işaretlersen saklanır; kutu başlangıçta boştur. Rıza vermeden de uygulamanın tamamını kullanabilirsin. Cevaplar hiçbir sunucuya gönderilmez ve kimseyle paylaşılmaz. Dilediğin an <em>Ayarlar &gt; Hakkında &gt; Kurulum cevaplarımı sil</em> ile silebilirsin.</p>
+<p>İlk açılışta iki kısa soru sorarız: neye odaklanmak istediğin ve Koptum'u ne için kullanacağın. Amaç yalnızca sana uygun modları önermektir. Cevapların ancak "Cevaplarımın bu telefonda saklanmasına açık rıza veriyorum" kutusunu işaretlersen saklanır; kutu başlangıçta boştur. Rıza vermeden de uygulamanın tamamını kullanabilirsin. Cevaplar hesaba ya da herhangi bir sunucuya gönderilmez ve kimseyle paylaşılmaz. Dilediğin an <em>Ayarlar &gt; Hakkında &gt; Kurulum cevaplarımı sil</em> ile silebilirsin.</p>
 
 <h2>Erişilebilirlik hizmeti</h2>
 <p>Koptum, Android Erişilebilirlik hizmetini yalnızca şu amaçlarla kullanır:</p>
@@ -68,21 +79,21 @@
 <p>Veli modu açıkken uygulamanın doğrudan silinmesini önlemek için kullanılır. Ekranı kilitleme ya da veri silme gibi hiçbir yönetici yetkisi kullanılmaz.</p>
 
 <h2>Diğer izinler</h2>
-<p>NFC (kutuya dokunmak), tam zamanlı alarm (zamanlanmış kilitlerin dakikasında başlaması), açılışta başlatma (telefon yeniden başlayınca zamanlamaları kurmak), bildirim ("odaktasın" bildirimi), titreşim ve isteğe bağlı yaklaşık konum. Hiçbiri veri toplamak için kullanılmaz.</p>
+<p>İnternet (yalnız isteğe bağlı hesap için), NFC (kutuya dokunmak), tam zamanlı alarm (zamanlanmış kilitlerin dakikasında başlaması), açılışta başlatma (telefon yeniden başlayınca zamanlamaları kurmak), bildirim ("odaktasın" bildirimi), titreşim ve isteğe bağlı yaklaşık konum. Hiçbiri veri toplamak için kullanılmaz.</p>
 
 <h2>Çocuklar</h2>
-<p>Koptum, ebeveynlerin çocuklarının telefon kullanımını sınırlamasına yardımcı olabilir; kurulumu ebeveyn yapar. Uygulama 13 yaşından küçüklere yönelik değildir. Hiçbir kullanıcıdan kişisel veri toplanmaz; reklam ve üçüncü taraf analiz aracı yoktur.</p>
+<p>Koptum, ebeveynlerin çocuklarının telefon kullanımını sınırlamasına yardımcı olabilir; kurulumu ebeveyn yapar. Uygulama 13 yaşından küçüklere yönelik değildir. Hesap isteğe bağlıdır ve 13 yaşından küçükler hesap açmamalıdır; reklam ve üçüncü taraf analiz aracı yoktur.</p>
 
 <h2>Üçüncü taraflar</h2>
-<p>Uygulamada reklam, analiz ya da izleme kütüphanesi yoktur. Yazı tipleri ve sistem bileşenleri dışında telefonundan başka bir yere bağlanmaz.</p>
+<p>Uygulamada reklam, analiz ya da izleme kütüphanesi yoktur. Hesap açarsan iki hizmet kullanılır: hesap kayıtlarını saklayan Supabase ve "Google ile devam et" seçeneğini seçersen girişi doğrulayan Google. Hesapsız kullanımda telefonundan hiçbir yere bağlanılmaz.</p>
 
 <h2>Verilerin silinmesi</h2>
-<p>Tüm veriler telefonundadır. Uygulamayı sildiğinde ya da <em>Ayarlar &gt; Uygulamalar &gt; Koptum &gt; Depolama &gt; Verileri temizle</em> yaptığında hepsi silinir. Bizde silinecek bir kopya yoktur.</p>
+<p>Telefondaki veriler, uygulamayı sildiğinde ya da <em>Ayarlar &gt; Uygulamalar &gt; Koptum &gt; Depolama &gt; Verileri temizle</em> yaptığında silinir. Hesap açtıysan sunucudaki bilgiler uygulamayı silmekle gitmez; <em>Ayarlar &gt; Hesap &gt; Hesabı sil</em> ya da <a href="hesap-sil.html">hesap silme sayfası</a> ile silersin. Sayfaya giremezsen <a href="mailto:hello@koptum.store">hello@koptum.store</a> adresine hesabındaki e-postadan yazman yeter; 7 gün içinde sileriz.</p>
 
 <h2>Hakların (KVKK ve GDPR)</h2>
-<p>6698 sayılı Kişisel Verilerin Korunması Kanunu ve GDPR kapsamındaki haklarına ilişkin sorularını <a href="mailto:hello@koptum.store">hello@koptum.store</a> adresine iletebilirsin. Veriler bizde bulunmadığı için bilgi, düzeltme ve silme talepleri çoğunlukla yukarıdaki telefon içi seçeneklerle karşılanır.</p>
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu ve GDPR kapsamındaki haklarına ilişkin sorularını <a href="mailto:hello@koptum.store">hello@koptum.store</a> adresine iletebilirsin. Telefon içi veriler bizde bulunmaz; hesap bilgilerin için erişim, düzeltme ve silme taleplerini aynı adrese iletebilirsin, silme talebini yukarıdaki yollarla kendin de yapabilirsin.</p>
 
 <h2>Değişiklikler</h2>
-<p>Bu politika değişirse yukarıdaki tarih güncellenir. Uygulamaya sunucu, hesap ya da veri paylaşımı eklenirse önce bu politika ve Google Play veri güvenliği formu güncellenir, sonra özellik yayınlanır.</p>
+<p>Bu politika değişirse yukarıdaki tarih güncellenir. Yeni bir veri toplama ya da paylaşım eklenirse önce bu politika ve Google Play veri güvenliği formu güncellenir, sonra özellik yayınlanır.</p>
 </body>
 </html>
